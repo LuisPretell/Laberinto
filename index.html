@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego de Laberinto Estelar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="stars-background">
+        <div id="stars"></div>
+        <div id="stars2"></div>
+        <div id="stars3"></div>
+    </div>
+
+    <div id="start-screen" class="screen active">
+        <h1>Laberinto Estelar</h1>
+        <p class="welcome-message glow-text">¡Bienvenidos a mi juego! disfruten, atte: L.Pretell</p>
+        <p class="instruction-message glow-text">Ingresa tu nombre y elige tu avatar para comenzar</p>
+        <input type="text" id="playerNameInput" placeholder="Tu nombre" maxlength="15">
+        <div class="avatar-selection">
+            <button class="avatar-btn" data-avatar="😎">😎</button>
+            <button class="avatar-btn selected" data-avatar="🤖">🤖</button>
+            <button class="avatar-btn" data-avatar="👾">👾</button>
+            <button class="avatar-btn" data-avatar="👽">👽</button>
+            <button class="avatar-btn" data-avatar="👸">👸</button>
+            <button class="avatar-btn" data-avatar="🦸‍♀️">🦸‍♀️</button>
+            <button class="avatar-btn" data-avatar="🧙‍♀️">🧙‍♀️</button>
+            <button class="avatar-btn" data-avatar="🐲">🐲</button>
+        </div>
+        <button id="startGameBtn" class="glow-button">Iniciar Juego</button>
+    </div>
+
+    <div id="game-container" class="screen">
+        <div class="top-info">
+            <h1 id="playerNameDisplay" class="glow-text"></h1>
+            <div class="level-info glow-text">
+                <p>Nivel: <span id="level-display">1</span></p>
+            </div>
+        </div>
+        
+        <div class="game-main-content">
+            <div class="stars-inside"></div>
+            <div class="left-half">
+                <canvas id="gameCanvas"></canvas>
+            </div>
+            <div class="right-half">
+                <div class="controls">
+                    <button id="customize-btn" class="glow-button">Personalizar</button>
+                    <button id="restart-btn" class="glow-button">Reiniciar Nivel</button>
+                    <button id="exit-btn" class="glow-button">Salir del Juego</button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="message-area" class="glow-text"></div>
+        
+        <div id="customize-panel" class="customize-panel">
+            <h2>Personalizar Laberinto</h2>
+            <div class="color-options">
+                <div class="color-option">
+                    <label>Paredes:</label>
+                    <input type="color" id="wallColorPicker" value="#6c42f5">
+                </div>
+                <div class="color-option">
+                    <label>Camino:</label>
+                    <input type="color" id="pathColorPicker" value="#1a1a1a">
+                </div>
+                <div class="color-option">
+                    <label>Meta:</label>
+                    <input type="color" id="endColorPicker" value="#ff4d4d">
+                </div>
+                <div class="color-option">
+                    <label>Jugador:</label>
+                    <input type="color" id="playerColorPicker" value="#f5f542">
+                </div>
+            </div>
+            <button id="close-customize-btn" class="glow-button">Cerrar</button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
